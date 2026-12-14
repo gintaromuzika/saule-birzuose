@@ -12,12 +12,12 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -8%,#12466c 0,#0
 .wrap{width:100%;max-width:1020px;margin:0 auto}
 .panel{background:linear-gradient(145deg,rgba(10,48,77,.98),rgba(4,26,45,.98));border:2px solid var(--edge);border-radius:28px;box-shadow:0 8px 26px #0006,inset 0 1px #ffffff0b;padding:22px;margin:0 0 14px}
 .top{padding:12px 20px;position:relative}
-.heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.heading{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:start;gap:14px}
 .place{font-size:clamp(30px,4vw,48px);font-weight:700;letter-spacing:.1px}
 .date{font-size:clamp(17px,2vw,24px);color:#d5e4f1;margin-top:3px}
 .live{font-size:clamp(11px,1.3vw,16px);font-weight:700;color:#c1ffda;background:#07502f;border:2px solid #00c653;padding:10px 15px;border-radius:22px;white-space:nowrap;margin-top:2px;box-shadow:0 0 13px #00d85b44}
-.weatherrow{display:flex;align-items:center;justify-content:space-between;position:relative;min-height:138px;margin-top:2px}
-.weatherinfo{text-align:center;min-width:0;position:absolute;left:50%;top:-88px;transform:translateX(-50%);width:max-content;max-width:48%}
+.weatherrow{display:flex;align-items:center;justify-content:space-between;position:relative;min-height:74px;margin-top:8px}
+.weatherinfo{text-align:center;min-width:0;position:static;width:auto;max-width:280px}
 .condition{font-size:clamp(21px,2.2vw,27px);font-weight:600;color:#f0f7ff;margin-top:0}
 .feel{font-size:clamp(15px,1.45vw,18px);color:var(--muted);margin-top:5px}
 .time{font-size:clamp(42px,5vw,62px);color:var(--green);font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
@@ -60,9 +60,12 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -8%,#12466c 0,#0
  .top{padding:11px 13px}
  .place{font-size:29px}.date{font-size:14px}
  .live{font-size:9px;padding:7px 9px;border-width:1px}
- .weatherrow{min-height:92px;margin-top:3px}
+ .heading{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;align-items:start}
+ .placeblock{min-width:0}.place{font-size:clamp(23px,6.2vw,29px);white-space:nowrap}.date{font-size:12px;white-space:nowrap}
+ .weatherinfo{max-width:none;width:auto;padding:0 2px;text-align:center}.condition{font-size:clamp(17px,4.5vw,22px);white-space:nowrap;line-height:1.1}.feel{font-size:clamp(12px,3.2vw,15px);margin-top:5px;white-space:nowrap}
+ .live{font-size:8px;padding:6px 7px;align-self:start;margin-top:1px}
+ .weatherrow{min-height:44px;margin-top:7px}
  .time,.temp{font-size:clamp(27px,7vw,36px)}
- .weatherinfo{padding:0 4px;max-width:48%;top:-61px;transform:translateX(-50%)}.condition{font-size:clamp(22px,5.5vw,28px)}.feel{font-size:clamp(16px,4.2vw,21px);margin-top:6px}
  .metrics{grid-template-columns:minmax(120px,.8fr) minmax(0,1.35fr);gap:10px;padding:14px 11px;min-height:0}
  .sun{width:min(100%,180px)}
  .sun .pct{font-size:46px}
@@ -90,8 +93,8 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -8%,#12466c 0,#0
 </style></head>
 <body><main class="wrap">
 <section class="panel top">
- <div class="heading"><div><div class="place">⌖ Biržai</div><div class="date" id="dateLabel">Gaunami duomenys…</div></div><div class="live">● TIESIOGINĖ PROGNOZĖ</div></div>
- <div class="weatherrow"><div class="time" id="clock">--:--</div><div class="weatherinfo"><div class="condition" id="condition">Kraunama…</div><div class="feel" id="feel"></div><div class="feel" id="range"></div></div><div class="temp" id="temp">—°C</div></div>
+ <div class="heading"><div class="placeblock"><div class="place">⌖ Biržai</div><div class="date" id="dateLabel">Gaunami duomenys…</div></div><div class="weatherinfo"><div class="condition" id="condition">Kraunama…</div><div class="feel" id="feel"></div><div class="feel" id="range"></div></div><div class="live">● TIESIOGINĖ PROGNOZĖ</div></div>
+ <div class="weatherrow"><div class="time" id="clock">--:--</div><div class="temp" id="temp">—°C</div></div>
 </section>
 <section class="panel metrics">
  <div class="sunwrap"><svg class="sun" viewBox="0 0 220 220" role="img" aria-label="Dangaus giedrumo įvertis"><defs><radialGradient id="sunGrad" cx="35%" cy="28%"><stop offset="0" stop-color="#fff9c7"/><stop offset=".58" stop-color="#ffe13a"/><stop offset="1" stop-color="#f2a900"/></radialGradient></defs><g stroke="#ffd21f" stroke-width="8" stroke-linecap="round"><path d="M110 7v24M110 189v24M7 110h24M189 110h24M37 37l17 17M166 166l17 17M183 37l-17 17M54 166l-17 17"/></g><circle cx="110" cy="110" r="77" fill="url(#sunGrad)" stroke="#fff0a0" stroke-width="3"/><text class="pct" id="clearPct" x="110" y="119">—%</text><text class="lbl" x="110" y="153">Giedrumas</text></svg></div>
