@@ -1,83 +1,112 @@
 <!doctype html>
 <html lang="lt">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101a2b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Biržai"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><title>Biržai</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101a2b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Biržai"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.svg"><title>Biržai</title>
+
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#131f32;--muted:#9fb0c6;--yellow:#ffd43b;--blue:#43a5ff;--line:#26364d}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101d32,#09111e 65%);font-family:"Avenir Next",Avenir,"Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;color:#f7f9fc;letter-spacing:.1px;padding:env(safe-area-inset-top) 16px calc(22px + env(safe-area-inset-bottom));min-height:100vh}.wrap{max-width:680px;margin:auto}.top{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:9px 0 7px;align-items:stretch}.topbox{min-width:0;background:linear-gradient(145deg,#263d59,#1d3049);border:1px solid #58708d;border-radius:15px;padding:10px 12px;min-height:100px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 4px 14px #0003}.leftbox{align-items:flex-start}.rightbox{align-items:flex-start}.brand{font-weight:750;font-size:11px;letter-spacing:1px;color:#d9e7f7;margin-bottom:5px}.dateBlock{display:flex;align-items:baseline;gap:5px;color:#f2f7ff;font-size:14px;font-weight:650;white-space:nowrap}.dateDay{display:inline-flex;align-items:baseline;line-height:1}.dateDay b{font-size:18px;color:#ffffff}.currentTime{font-size:25px;font-weight:750;color:#65f0a0;margin-top:7px;letter-spacing:.4px;font-variant-numeric:tabular-nums}.tempRow{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}.temp{font-size:35px;font-weight:750;letter-spacing:-1.5px;line-height:1}.sunBadge{width:108px;height:108px;flex:0 0 108px;display:block;filter:drop-shadow(0 2px 4px #0005)}.sunBadge text{font-family:"Avenir Next",Avenir,"Segoe UI",sans-serif;font-size:23px;font-weight:800;fill:#503800;text-anchor:middle;dominant-baseline:middle}.weatherBrief{display:flex;align-items:center;gap:5px;margin-top:2px;color:#eaf1fa;font-size:12px;font-weight:600;flex-wrap:wrap}.weatherBrief .weathericon{font-size:18px}.weatherBrief span:last-child{opacity:.9}.live{font-size:9px;color:#b8ffd8;background:#174b37;padding:3px 7px;border-radius:20px;white-space:nowrap;margin-top:3px;align-self:flex-start}@media(max-width:360px){.top{gap:6px}.topbox{padding:8px 9px;min-height:94px}.brand{font-size:9px}.dateBlock{font-size:11px;gap:3px}.dateDay b{font-size:16px}.currentTime{font-size:21px}.temp{font-size:29px}.sunBadge{width:90px;height:90px;flex-basis:90px}.sunBadge text{font-size:21px}.weatherBrief{font-size:10px;gap:3px}.weatherBrief .weathericon{font-size:15px}.live{font-size:8px}}.card{background:rgba(19,31,50,.96);border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0;box-shadow:0 8px 22px #0002}.hero{display:none}.desc{color:var(--muted);font-size:13px;margin-top:3px}.weathericon{font-size:43px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.sectionhead h2{font-size:16px;margin:0}.legend{display:flex;gap:14px;font-size:11px;color:var(--muted);flex-wrap:wrap}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.yellow{background:var(--yellow)}.blue{background:var(--blue)}.green{background:#45d483}.chartbox{width:100%;overflow:hidden}.chart{width:100%;height:auto;display:block}.axis{fill:#8fa1b8;font-size:10px}.gridline{stroke:#2b3a50;stroke-width:1;stroke-dasharray:3 4}.barSun{fill:var(--yellow)}.barRain{fill:var(--blue)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}.stat{background:#0d192a;border-radius:11px;padding:8px}.stat small{display:block;color:var(--muted);font-size:10px}.stat b{display:block;font-size:18px;margin-top:5px}.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.day{background:#0d192a;border:1px solid transparent;border-radius:10px;text-align:center;padding:7px 2px;font-size:10px}.day.active{border-color:#e7bb31;background:#292718}.day .ico{font-size:16px;margin:4px 0}.day .hi{font-weight:700}.day .lo{color:var(--muted);margin-top:3px}.day .cloud{color:var(--blue);font-size:9px;margin-top:5px}.foot{color:#8293aa;font-size:11px;line-height:1.45;padding:4px 5px 16px}.error{color:#ffc1a8;font-size:12px}.refresh{border:1px solid #3b506b;color:#eaf1fa;background:#1a2a40;border-radius:11px;padding:8px 11px;font-size:12px}.updated{font-size:11px;color:var(--muted)}
-
-/* Tipografija: įprastas, nestorintas šriftas. */
-body, body * { font-weight: 400 !important; }
-
-/* Didesnė, centruota viršutinė informacija – išnaudojama telefono ekrano erdvė. */
-.top { gap: 10px; padding: 10px 0 9px; align-items: stretch; }
-.topbox {
-  min-height: 224px; padding: 16px 10px; border-radius: 19px;
-  align-items: center; justify-content: center; text-align: center;
-}
-.leftbox, .rightbox { align-items: center; }
-.brand { font-size: 14px; letter-spacing: 1.15px; margin-bottom: 13px; }
-.dateBlock { justify-content: center; gap: 6px; font-size: 18px; white-space: normal; }
-.dateDay b { font-size: 25px; }
-.currentTime { font-size: 43px; margin-top: 16px; letter-spacing: .6px; line-height: 1.1; }
-.tempRow { flex-direction: column; justify-content: center; gap: 8px; width: 100%; }
-.temp { font-size: 48px; letter-spacing: -1px; line-height: 1; }
-.sunBadge { width: 126px; height: 126px; flex: 0 0 126px; }
-.sunBadge text { font-size: 22px; }
-.weatherBrief { justify-content: center; gap: 5px; margin-top: 9px; font-size: 14px; line-height: 1.3; }
-.weatherBrief .weathericon { font-size: 21px; }
-.live { align-self: center; font-size: 10px; margin-top: 7px; }
-@media(max-width:390px) {
-  .topbox { min-height: 210px; padding: 13px 7px; }
-  .brand { font-size: 12px; }
-  .dateBlock { font-size: 16px; gap: 4px; }
-  .dateDay b { font-size: 23px; }
-  .currentTime { font-size: 39px; }
-  .temp { font-size: 44px; }
-  .sunBadge { width: 116px; height: 116px; flex-basis: 116px; }
-  .weatherBrief { font-size: 12px; gap: 3px; }
-}
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131f32;--muted:#9fb0c6;--yellow:#ffd43b;--blue:#43a5ff;--line:#26364d}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#101d32,#09111e 65%);font-family:"Avenir Next",Avenir,"Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;color:#f7f9fc;letter-spacing:.1px;padding:env(safe-area-inset-top) 16px calc(22px + env(safe-area-inset-bottom));min-height:100vh}
+.wrap{max-width:680px;margin:auto}
+.top{display:grid;grid-template-columns:1fr;gap:9px;padding:9px 0 7px}
+.topbox{width:100%;max-width:100%;background:linear-gradient(145deg,#263d59,#1d3049);border:1px solid #58708d;border-radius:17px;padding:15px 17px;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;box-shadow:0 4px 14px #0003}
+.brand{font-size:13px;letter-spacing:1.1px;color:#d9e7f7;margin-bottom:10px}
+.dateBlock{display:flex;align-items:baseline;gap:5px;color:#f2f7ff;font-size:17px;white-space:nowrap}
+.dateDay{display:inline-flex;align-items:baseline;line-height:1}.dateDay b{font-size:21px;color:#fff}
+.currentTime{font-size:40px;color:#65f0a0;margin-top:8px;letter-spacing:.4px;font-variant-numeric:tabular-nums}
+.tempRow{display:flex;align-items:center;gap:18px;width:100%;margin-top:9px}
+.temp{font-size:38px;letter-spacing:-1px;line-height:1}
+.sunBadge{width:100px;height:100px;flex:0 0 100px;display:block;filter:drop-shadow(0 3px 5px #0006)}
+.sunBadge text{font-family:"Avenir Next",Avenir,"Segoe UI",sans-serif;font-size:19px;fill:#503800;text-anchor:middle;dominant-baseline:middle}
+.weatherBrief{display:flex;align-items:center;gap:6px;margin-top:2px;color:#eaf1fa;font-size:13px;flex-wrap:wrap}
+.weatherBrief .weathericon{font-size:19px}.weatherBrief span:last-child{opacity:.9}
+.live{font-size:9px;color:#b8ffd8;background:#174b37;padding:3px 7px;border-radius:20px;white-space:nowrap;margin-top:5px}
+.card{background:rgba(19,31,50,.96);border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0;box-shadow:0 8px 22px #0002}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.sectionhead h2{font-size:16px;margin:0;font-weight:400}
+.legend{display:flex;gap:14px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.yellow{background:var(--yellow)}.blue{background:var(--blue)}.green{background:#45d483}
+.chartbox{width:100%;overflow:hidden}.chart{width:100%;height:auto;display:block}
+.axis{fill:#8fa1b8;font-size:10px}.gridline{stroke:#2b3a50;stroke-width:1;stroke-dasharray:3 4}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
+.stat{background:#0d192a;border-radius:11px;padding:8px}.stat small{display:block;color:var(--muted);font-size:10px}.stat b{display:block;font-size:18px;margin-top:5px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{appearance:none;color:inherit;font:inherit;cursor:pointer;background:#0d192a;border:1px solid transparent;border-radius:10px;text-align:center;padding:7px 2px;font-size:10px;min-width:0}
+.day.active{border-color:#e7bb31;background:#292718;box-shadow:0 0 0 1px #e7bb3140}
+.day:focus-visible{outline:2px solid #ffd43b;outline-offset:2px}
+.day .ico{font-size:16px;margin:4px 0}.day .hi{font-weight:600}.day .lo{color:var(--muted);margin-top:3px}.day .cloud{color:var(--blue);font-size:9px;margin-top:5px}
+.foot{color:#8293aa;font-size:11px;line-height:1.45;padding:4px 5px 16px}
+.error{color:#ffc1a8;font-size:12px}.refresh{border:1px solid #3b506b;color:#eaf1fa;background:#1a2a40;border-radius:11px;padding:8px 11px;font-size:12px}
+.updated{font-size:11px;color:var(--muted)}@media(max-width:390px){body{padding-left:10px;padding-right:10px}.topbox{padding:13px}.currentTime{font-size:37px}.temp{font-size:34px}.sunBadge{width:88px;height:88px;flex-basis:88px}.days{gap:4px}.day{padding:7px 1px;font-size:9px}.day .ico{font-size:14px}}
 </style></head>
 <body><main class="wrap">
-<header class="top"><section class="topbox leftbox"><div class="brand">☀️ SAULĖ BIRŽUOSE</div><div class="dateBlock"><span>Biržai ·</span><span id="monthLabel">—</span><span class="dateDay"><b id="dayLabel">—</b></span></div><div class="currentTime" id="currentTime">--:--</div></section><section class="topbox rightbox"><div class="tempRow"><div class="temp" id="temp">—°</div><svg class="sunBadge" viewBox="0 0 64 64" role="img" aria-label="Dabartinis saulėtumo indeksas"><g stroke="#ffd43b" stroke-width="4" stroke-linecap="round"><path d="M32 3v7M32 54v7M3 32h7M54 32h7M11.5 11.5l5 5M47.5 47.5l5 5M52.5 11.5l-5 5M16.5 47.5l-5 5"/></g><circle cx="32" cy="32" r="21" fill="#ffd43b" stroke="#fff0a6" stroke-width="2"/><text id="sunIndex" x="32" y="33">—%</text></svg></div><div class="weatherBrief"><span class="weathericon" id="icon">🌤️</span><span id="condition">Gaunami orų duomenys…</span><span id="range"></span></div><div class="live">● TIESIOGINĖ PROGNOZĖ</div></section></header>
-<section class="card"><div class="sectionhead"><h2>Šiandien pagal valandas</h2><button class="refresh" id="refresh">Atnaujinti ↻</button></div><div class="legend"><span><i class="dot yellow"></i>Saulėtumo indeksas</span><span><i class="dot blue"></i>Kritulių tikimybė</span><span><i class="dot green"></i>Einamasis laikas</span></div><div class="chartbox"><svg id="hourChart" class="chart" viewBox="0 0 600 245" role="img" aria-label="Valandinis saulėtumo ir kritulių grafikas su atskiromis skalėmis"></svg></div><div class="stats"><div class="stat"><small>Saulėtumas dabar</small><b id="sunNow">—</b></div><div class="stat"><small>Kritulių tikimybė</small><b id="rainNow">—</b></div><div class="stat"><small>Debesuotumas</small><b id="cloudNow">—</b></div></div></section>
-<section class="card"><div class="sectionhead"><h2>7 dienų orų prognozė</h2><span class="updated" id="updated">—</span></div><div class="days" id="days"></div></section>
+<header class="top"><section class="topbox leftbox">
+<div class="brand">BIRŽAI</div>
+<div class="dateBlock"><span id="monthLabel">—</span><span class="dateDay"><b id="dayLabel">—</b></span></div>
+<div class="currentTime" id="currentTime">--:--</div>
+<div class="tempRow">
+  <div class="temp" id="temp">—°</div>
+  <svg class="sunBadge" viewBox="0 0 100 100" role="img" aria-label="Dabartinis saulėtumo indeksas">
+    <defs>
+      <radialGradient id="sunCore" cx="34%" cy="28%" r="75%"><stop offset="0" stop-color="#fff6a6"/><stop offset=".48" stop-color="#ffd43b"/><stop offset="1" stop-color="#e99b13"/></radialGradient>
+      <linearGradient id="rayShade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff08a"/><stop offset="1" stop-color="#f2ad16"/></linearGradient>
+      <filter id="sunShadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.2" flood-color="#000" flood-opacity=".35"/></filter>
+    </defs>
+    <g stroke="url(#rayShade)" stroke-width="2.4" stroke-linecap="round">
+      <path d="M50 5v10M50 85v10M5 50h10M85 50h10M18.2 18.2l7.1 7.1M74.7 74.7l7.1 7.1M81.8 18.2l-7.1 7.1M25.3 74.7l-7.1 7.1"/>
+    </g>
+    <circle cx="50" cy="50" r="31" fill="url(#sunCore)" stroke="#fff0a6" stroke-width="2.5" filter="url(#sunShadow)"/>
+    <path d="M31 40c5-12 20-18 32-10" fill="none" stroke="#fff8ca" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+    <text id="sunIndex" x="50" y="52">—%</text>
+  </svg>
+</div>
+<div class="weatherBrief"><span class="weathericon" id="icon">🌤️</span><span id="condition">Gaunami orų duomenys…</span><span id="range"></span></div>
+<div class="live">● TIESIOGINĖ PROGNOZĖ</div>
+</section></header>
+<section class="card"><div class="sectionhead"><h2 id="chartTitle">Šiandien pagal valandas</h2><button class="refresh" id="refresh">Atnaujinti ↻</button></div><div class="legend"><span><i class="dot yellow"></i>Saulėtumo indeksas</span><span><i class="dot blue"></i>Kritulių tikimybė</span><span><i class="dot green"></i>Einamasis laikas</span></div><div class="chartbox"><svg id="hourChart" class="chart" viewBox="0 0 600 245" role="img" aria-label="Valandinis saulėtumo ir kritulių grafikas su atskiromis skalėmis"></svg></div><div class="stats"><div class="stat"><small>Saulėtumas dabar</small><b id="sunNow">—</b></div><div class="stat"><small>Kritulių tikimybė</small><b id="rainNow">—</b></div><div class="stat"><small>Debesuotumas</small><b id="cloudNow">—</b></div></div></section>
+<section class="card"><div class="sectionhead"><h2>7 dienų orų prognozė</h2><span class="updated" id="updated">—</span></div><div class="days" id="days" aria-label="Pasirinkite prognozės dieną"></div></section>
 <p class="foot">Saulėtumo indeksas apskaičiuojamas iš debesuotumo (100 % − debesuotumas). Tai orientacinis dangaus giedrumo rodiklis, o ne tiesioginis saulės spinduliuotės matavimas. Prognozė teikiama „Open-Meteo“ orų duomenimis. Reikalingas interneto ryšys.</p><div id="error" class="error"></div>
 </main>
 <script>
-const lat=56.2000,lon=24.7500, $=id=>document.getElementById(id);let forecast=null;
+const lat=56.2000,lon=24.7500,$=id=>document.getElementById(id);
+let forecast=null,selectedDay=0;
 const daysLT=['Sk','Pr','An','Tr','Kt','Pn','Št'],months=['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio'];
-function dateLT(s){let d=new Date(s+'T12:00:00');return `${d.getDate()} ${months[d.getMonth()]}`}
+function dateLT(s){const d=new Date(s+'T12:00:00');return `${d.getDate()} ${months[d.getMonth()]}`}
 function weather(code){if(code===0)return ['Giedra','☀️'];if([1,2].includes(code))return ['Mažai debesuota','🌤️'];if(code===3)return ['Debesuota','☁️'];if([45,48].includes(code))return ['Rūkas','🌫️'];if([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code))return ['Lietus / dulksna','🌧️'];if([71,73,75,77,85,86].includes(code))return ['Sniegas','🌨️'];if([95,96,99].includes(code))return ['Perkūnija','⛈️'];return ['Kintantis debesuotumas','🌥️']}
-function drawHours(){
-const h=forecast.hourly,now=new Date(),today=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-const current=now.getHours(),minute=now.getMinutes();
-const ids=h.time.map((t,i)=>t.slice(0,10)===today && Number(t.slice(11,13))>=5 && Number(t.slice(11,13))<=23?i:-1).filter(i=>i>=0);
-const W=600,H=245,L=42,R=42,T=18,B=38,plotH=H-T-B,plotW=W-L-R,step=plotW/18;
-const sunVals=ids.map(i=>Math.max(0,100-(h.cloud_cover[i]??100)));
-const rainVals=ids.map(i=>h.precipitation_probability[i]??0);
-const scaleMax=a=>Math.max(20,Math.ceil(Math.max(0,...a)/20)*20);
-const sunMax=scaleMax(sunVals),rainMax=scaleMax(rainVals);
-let s=`<defs><clipPath id="plotClip"><rect x="${L}" y="${T}" width="${plotW}" height="${plotH}"/></clipPath></defs>`;
-for(let n=0;n<=4;n++){
- const f=n/4,y=T+plotH*(1-f),sv=Math.round(sunMax*f),rv=Math.round(rainMax*f);
- s+=`<line class="gridline" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/><text class="axis" x="${L-8}" y="${y+3}" text-anchor="end">${sv}</text><text class="axis" x="${W-R+8}" y="${y+3}" text-anchor="start">${rv}</text>`;
+function updateClock(){$('currentTime').textContent=new Date().toLocaleTimeString('lt-LT',{hour:'2-digit',minute:'2-digit'})}
+function drawHours(dayIndex=selectedDay){
+ const h=forecast.hourly,date=forecast.daily.time[dayIndex],now=new Date(),today=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+ const ids=h.time.map((t,i)=>t.slice(0,10)===date && Number(t.slice(11,13))>=5 && Number(t.slice(11,13))<=23?i:-1).filter(i=>i>=0);
+ const W=600,H=245,L=42,R=42,T=18,B=38,plotH=H-T-B,plotW=W-L-R,step=plotW/18;
+ const sunVals=ids.map(i=>Math.max(0,100-(h.cloud_cover[i]??100))),rainVals=ids.map(i=>h.precipitation_probability[i]??0);
+ const scaleMax=a=>Math.max(20,Math.ceil(Math.max(0,...a)/20)*20),sunMax=scaleMax(sunVals),rainMax=scaleMax(rainVals);
+ let s=`<defs><clipPath id="plotClip"><rect x="${L}" y="${T}" width="${plotW}" height="${plotH}"/></clipPath></defs>`;
+ for(let n=0;n<=4;n++){const f=n/4,y=T+plotH*(1-f),sv=Math.round(sunMax*f),rv=Math.round(rainMax*f);s+=`<line class="gridline" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/><text class="axis" x="${L-8}" y="${y+3}" text-anchor="end">${sv}</text><text class="axis" x="${W-R+8}" y="${y+3}" text-anchor="start">${rv}</text>`}
+ const sunPts=ids.map((i,n)=>{const hour=Number(h.time[i].slice(11,13)),x=L+(hour-5)*step,y=T+plotH-(sunVals[n]/sunMax)*plotH;return [x,y]});
+ const rainPts=ids.map((i,n)=>{const hour=Number(h.time[i].slice(11,13)),x=L+(hour-5)*step,y=T+plotH-(rainVals[n]/rainMax)*plotH;return [x,y]});
+ const path=pts=>pts.map((p,n)=>`${n?'L':'M'}${p[0]},${p[1]}`).join(' ');
+ s+=`<g clip-path="url(#plotClip)"><path d="${path(sunPts)}" fill="none" stroke="#ffd43b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="${path(rainPts)}" fill="none" stroke="#43a5ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+ sunPts.forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="3" fill="#ffd43b"/>`);rainPts.forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="3" fill="#43a5ff"/>`);
+ if(date===today){const current=now.getHours(),minute=now.getMinutes(),nowX=L+((current-5)+minute/60)*step;if(current>=5&&current<=23)s+=`<line x1="${nowX}" y1="${T}" x2="${nowX}" y2="${T+plotH}" stroke="#45d483" stroke-width="2.5" stroke-dasharray="5 4"/>`}
+ s+='</g>';for(let hour=5;hour<=23;hour+=2){const x=L+(hour-5)*step;s+=`<text class="axis" x="${x}" y="${H-15}" text-anchor="${hour===5?'start':hour===23?'end':'middle'}">${hour}:00</text>`}
+ $('hourChart').innerHTML=s;
+ let target=date===today?now.getHours():12;let idx=ids.reduce((best,i)=>{if(best===null)return i;const a=Math.abs(Number(h.time[i].slice(11,13))-target),b=Math.abs(Number(h.time[best].slice(11,13))-target);return a<b?i:best},null);
+ if(idx!==null){$('sunNow').textContent=`${Math.round(100-(h.cloud_cover[idx]??100))} %`;$('rainNow').textContent=`${h.precipitation_probability[idx]??0} %`;$('cloudNow').textContent=`${h.cloud_cover[idx]??100} %`}
+ $('chartTitle').textContent=`${dayIndex===0?'Šiandien':daysLT[new Date(date+'T12:00:00').getDay()]+' · '+dateLT(date)} pagal valandas`;
 }
-const sunPts=ids.map((i,n)=>{const hour=Number(h.time[i].slice(11,13)),x=L+(hour-5)*step,y=T+plotH-(sunVals[n]/sunMax)*plotH;return [x,y]});
-const rainPts=ids.map((i,n)=>{const hour=Number(h.time[i].slice(11,13)),x=L+(hour-5)*step,y=T+plotH-(rainVals[n]/rainMax)*plotH;return [x,y]});
-const path=pts=>pts.map((p,n)=>`${n?'L':'M'}${p[0]},${p[1]}`).join(' ');
-s+=`<g clip-path="url(#plotClip)"><path d="${path(sunPts)}" fill="none" stroke="#ffd43b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="${path(rainPts)}" fill="none" stroke="#43a5ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
-sunPts.forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="3" fill="#ffd43b"/>`);
-rainPts.forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="3" fill="#43a5ff"/>`);
-const nowX=L+((current-5)+minute/60)*step;
-if(current>=5 && current<=23)s+=`<line x1="${nowX}" y1="${T}" x2="${nowX}" y2="${T+plotH}" stroke="#45d483" stroke-width="2.5" stroke-dasharray="5 4"/>`;
-s+='</g>';
-for(let hour=5;hour<=23;hour+=2){let x=L+(hour-5)*step;s+=`<text class="axis" x="${x}" y="${H-15}" text-anchor="${hour===5?'start':hour===23?'end':'middle'}">${hour}:00</text>`}
-$('hourChart').innerHTML=s;
-let idx=ids.reduce((best,i)=>{if(best===null)return i;let a=Math.abs(Number(h.time[i].slice(11,13))-current),b=Math.abs(Number(h.time[best].slice(11,13))-current);return a<b?i:best},null);if(idx===null)idx=0;
-$('sunNow').textContent=`${Math.round(100-(h.cloud_cover[idx]??100))} %`;$('rainNow').textContent=`${h.precipitation_probability[idx]??0} %`;$('cloudNow').textContent=`${h.cloud_cover[idx]??100} %`;
+function renderDays(){
+ $('days').innerHTML=forecast.daily.time.slice(0,7).map((d,i)=>{const w=weather(forecast.daily.weather_code[i]);return `<button type="button" class="day ${i===selectedDay?'active':''}" data-day="${i}" aria-pressed="${i===selectedDay}"><div>${i===0?'Šiand.':daysLT[new Date(d+'T12:00:00').getDay()]}</div><div class="ico">${w[1]}</div><div class="hi">${Math.round(forecast.daily.temperature_2m_max[i])}°</div><div class="lo">${Math.round(forecast.daily.temperature_2m_min[i])}°</div><div class="cloud">☁ ${forecast.daily.precipitation_probability_max[i]??0}%</div></button>`}).join('');
+ $('days').querySelectorAll('button[data-day]').forEach(btn=>btn.addEventListener('click',()=>{selectedDay=Number(btn.dataset.day);renderDays();drawHours(selectedDay)}));
 }
-function updateClock(){ $('currentTime').textContent=new Date().toLocaleTimeString('lt-LT',{hour:'2-digit',minute:'2-digit'}); }
-function render(){const c=forecast.current,cur=weather(c.weather_code);updateClock();$('temp').textContent=`${Math.round(c.temperature_2m)}°`; $('sunIndex').textContent=`${Math.round(100-(c.cloud_cover??100))}%`; $('condition').textContent=cur[0];$('icon').textContent=cur[1];$('range').textContent=`· ${Math.round(forecast.daily.temperature_2m_min[0])}° / ${Math.round(forecast.daily.temperature_2m_max[0])}°`;$('monthLabel').textContent=months[new Date(forecast.daily.time[0]+'T12:00:00').getMonth()];$('dayLabel').textContent=new Date(forecast.daily.time[0]+'T12:00:00').getDate();$('updated').textContent='Atnaujinta '+new Date().toLocaleTimeString('lt-LT',{hour:'2-digit',minute:'2-digit'});drawHours();$('days').innerHTML=forecast.daily.time.slice(0,7).map((d,i)=>{let w=weather(forecast.daily.weather_code[i]);return `<div class="day ${i===0?'active':''}"><div>${i===0?'Šiand.':daysLT[new Date(d+'T12:00:00').getDay()]}</div><div class="ico">${w[1]}</div><div class="hi">${Math.round(forecast.daily.temperature_2m_max[i])}°</div><div class="lo">${Math.round(forecast.daily.temperature_2m_min[i])}°</div><div class="cloud">☁ ${forecast.daily.precipitation_probability_max[i]??0}%</div></div>`}).join('')}
-async function load(){ $('error').textContent='';$('condition').textContent='Atnaujinama prognozė…';try{const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m&hourly=temperature_2m,precipitation_probability,precipitation,cloud_cover,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=Europe%2FVilnius&forecast_days=7`;const r=await fetch(url);if(!r.ok)throw Error('Nepavyko gauti prognozės');forecast=await r.json();render()}catch(e){$('error').textContent='Nepavyko atnaujinti duomenų. Patikrink interneto ryšį ir bandyk dar kartą.';$('condition').textContent='Prognozė laikinai nepasiekiama.'}}
-$('refresh').addEventListener('click',load);load();setInterval(load,30*60*1000);setInterval(updateClock,1000);if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+function render(){
+ const c=forecast.current,cur=weather(c.weather_code);updateClock();$('temp').textContent=`${Math.round(c.temperature_2m)}°`;$('sunIndex').textContent=`${Math.round(100-(c.cloud_cover??100))}%`;$('condition').textContent=cur[0];$('icon').textContent=cur[1];$('range').textContent=`· ${Math.round(forecast.daily.temperature_2m_min[0])}° / ${Math.round(forecast.daily.temperature_2m_max[0])}°`;$('monthLabel').textContent=months[new Date(forecast.daily.time[0]+'T12:00:00').getMonth()];$('dayLabel').textContent=new Date(forecast.daily.time[0]+'T12:00:00').getDate();$('updated').textContent='Atnaujinta '+new Date().toLocaleTimeString('lt-LT',{hour:'2-digit',minute:'2-digit'});renderDays();drawHours(selectedDay);
+}
+async function load(){
+ $('error').textContent='';$('condition').textContent='Atnaujinama prognozė…';
+ try{const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m&hourly=temperature_2m,precipitation_probability,precipitation,cloud_cover,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=Europe%2FVilnius&forecast_days=7`;const r=await fetch(url);if(!r.ok)throw Error('Nepavyko gauti prognozės');forecast=await r.json();selectedDay=0;render()}
+ catch(e){$('error').textContent='Nepavyko atnaujinti duomenų. Patikrink interneto ryšį ir bandyk dar kartą.';$('condition').textContent='Prognozė laikinai nepasiekiama.'}
+}
+$('refresh').addEventListener('click',load);load();setInterval(load,30*60*1000);setInterval(updateClock,1000);
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
